@@ -1,0 +1,8 @@
+<!doctype html><html><body>
+<script type="module">
+window.__errs = []
+window.addEventListener('error', e => { document.body.innerHTML += '<pre>ERR: ' + e.message + '\n' + (e.error?.stack||'') + '</pre>'; window.__errs.push(e) })
+window.addEventListener('unhandledrejection', e => { document.body.innerHTML += '<pre>REJ: ' + e.reason?.message + '\n' + (e.reason?.stack||'') + '</pre>' })
+import('/src/main.tsx').then(()=> document.body.innerHTML += '<pre>OK loaded</pre>').catch(e => document.body.innerHTML += '<pre>LOADERR: ' + (e.message||e) + '</pre>')
+</script>
+</body></html>

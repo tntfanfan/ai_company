@@ -1,0 +1,20 @@
+version: '3.8'
+name: app-f4531e43178941ca99affd9ca84c97cb-pub-52c5143520bc4442a52d274761ea035c
+services:
+  pocketbase:
+    image: 10.132.11.99:5000/rh-app:app-f4531e43178941ca99affd9ca84c97cb
+    container_name: app-f4531e43178941ca99affd9ca84c97cb-pub-52c5143520bc4442a52d274761ea035c-pb
+    ports:
+      - "37470:7000"
+    volumes:
+      - /data/service/rh_vc/rh_vc_apps/app-f4531e43178941ca99affd9ca84c97cb/published/data/backend/pb_data:/workspace/pocketbase-bin/pb_data
+      - /data/service/rh_vc/rh_vc_apps/app-f4531e43178941ca99affd9ca84c97cb/published/snapshots/pub-52c5143520bc4442a52d274761ea035c/backend/pb_migrations:/workspace/pocketbase-bin/pb_migrations
+      - /data/service/rh_vc/rh_vc_apps/app-f4531e43178941ca99affd9ca84c97cb/published/snapshots/pub-52c5143520bc4442a52d274761ea035c/backend/pb_hooks:/workspace/pocketbase-bin/pb_hooks
+      - /data/service/rh_vc/rh_vc_apps/app-f4531e43178941ca99affd9ca84c97cb/published/snapshots/pub-52c5143520bc4442a52d274761ea035c/backend/logs:/workspace/pocketbase-bin/logs
+    environment:
+      RH_API_KEY: ""
+      VIBEX_APP_ID: "app-f4531e43178941ca99affd9ca84c97cb"
+      VIBEX_PUBLISH_SNAPSHOT_ID: "pub-52c5143520bc4442a52d274761ea035c"
+      VIBEX_CONTROL_URL: "http://10.132.11.99:18017"
+      VIBEX_TASK_INDEX_TOKEN: "ccf63d92e7499254cbb8f00e9caf20d882c6a0e2cfb861e50a66a57fde98976e"
+    command: ["/workspace/pocketbase-bin/pocketbase", "serve", "--http=0.0.0.0:7000"]

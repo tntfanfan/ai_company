@@ -1,0 +1,33 @@
+version: '3.8'
+name: app-f4531e43178941ca99affd9ca84c97cb
+services:
+  app:
+    image: 10.132.11.99:5000/rh-app:app-f4531e43178941ca99affd9ca84c97cb
+    container_name: app-f4531e43178941ca99affd9ca84c97cb
+    ports:
+      - "30465:8000"
+      - "30466:9000"
+      - "30467:7000"
+    volumes:
+      - /data/service/rh_vc/rh_vc_apps/app-f4531e43178941ca99affd9ca84c97cb/frontend/project:/workspace/app/project
+      - /data/service/rh_vc/rh_vc_apps/app-f4531e43178941ca99affd9ca84c97cb/frontend/src:/workspace/app/src
+      - /data/service/rh_vc/rh_vc_apps/app-f4531e43178941ca99affd9ca84c97cb/backend/pb_data:/workspace/pocketbase-bin/pb_data
+      - /data/service/rh_vc/rh_vc_apps/app-f4531e43178941ca99affd9ca84c97cb/backend/pb_migrations:/workspace/pocketbase-bin/pb_migrations
+      - /data/service/rh_vc/rh_vc_apps/app-f4531e43178941ca99affd9ca84c97cb/backend/pb_hooks:/workspace/pocketbase-bin/pb_hooks
+      - /data/service/rh_vc/rh_vc_apps/app-f4531e43178941ca99affd9ca84c97cb/logs/rh_vc_cc:/workspace/rh_vc_cc/logs
+      - /data/service/rh_vc/rh_vc_apps/app-f4531e43178941ca99affd9ca84c97cb/logs/app:/workspace/app/logs
+      - /data/service/rh_vc/rh_vc_apps/app-f4531e43178941ca99affd9ca84c97cb/logs/pocketbase-bin:/workspace/pocketbase-bin/logs
+      - /data/service/rh_vc/rh_vc_apps/app-f4531e43178941ca99affd9ca84c97cb/logs/supervisord.log:/workspace/supervisord.log
+    environment:
+      RH_API_KEY: "c8a24673f69b47e6a0a3479bf707d3f8"
+      VIBEX_APP_ID: "app-f4531e43178941ca99affd9ca84c97cb"
+      VIBEX_CONTROL_URL: "http://10.132.11.99:18017"
+      VIBEX_TASK_INDEX_TOKEN: "ccf63d92e7499254cbb8f00e9caf20d882c6a0e2cfb861e50a66a57fde98976e"
+      ANTHROPIC_AUTH_TOKEN: "${ANTHROPIC_AUTH_TOKEN:-}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      ANTHROPIC_BASE_URL: "${ANTHROPIC_BASE_URL:-}"
+      ANTHROPIC_DEFAULT_HAIKU_MODEL: "${ANTHROPIC_DEFAULT_HAIKU_MODEL:-}"
+      ANTHROPIC_DEFAULT_SONNET_MODEL: "${ANTHROPIC_DEFAULT_SONNET_MODEL:-}"
+      ANTHROPIC_DEFAULT_OPUS_MODEL: "${ANTHROPIC_DEFAULT_OPUS_MODEL:-}"
+      CLAUDE_CODE_SUBAGENT_MODEL: "${CLAUDE_CODE_SUBAGENT_MODEL:-}"
+    command: ["supervisord", "-c", "/workspace/supervisord.conf", "-n"]

@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* RunningHub 历险记 · 灰色调，文字背景对比拉开 */
+    --background: 220 10% 91%;      /* 明确的中浅灰，不是偏白 */
+    --foreground: 220 22% 10%;      /* 深墨色文字，对比强 */
+
+    --card: 0 0% 100%;              /* 白色卡片在灰底上凸显 */
+    --card-foreground: 220 22% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 22% 10%;
+
+    --primary: 217 82% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 10% 85%;
+    --secondary-foreground: 220 18% 22%;
+
+    --muted: 220 10% 86%;
+    --muted-foreground: 220 10% 42%;  /* 辅助文字可读 */
+
+    --accent: 220 10% 83%;
+    --accent-foreground: 220 18% 20%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 55% 38%;
+    --warning: 38 88% 48%;
+
+    --border: 220 10% 78%;          /* 边框比背景深一档 */
+    --input: 220 10% 80%;
+    --ring: 217 82% 58%;
+    --radius: 0.5rem;               /* 圆角收小一点 */
+
+    --chart-1: 217 82% 50%;
+    --chart-2: 180 60% 42%;
+    --chart-3: 258 60% 52%;
+    --chart-4: 38 88% 50%;
+    --chart-5: 142 55% 42%;
+
+    --sidebar-background: 220 10% 88%;
+    --sidebar-foreground: 220 22% 10%;
+    --sidebar-primary: 217 82% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 10% 84%;
+    --sidebar-accent-foreground: 220 18% 22%;
+    --sidebar-border: 220 10% 76%;
+    --sidebar-ring: 217 82% 58%;
+  }
+
+  .dark {
+    --background: 215 22% 9%;
+    --foreground: 210 14% 96%;
+    --card: 215 22% 12%;
+    --card-foreground: 210 14% 96%;
+    --popover: 215 22% 12%;
+    --popover-foreground: 210 14% 96%;
+    --primary: 217 82% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 22% 18%;
+    --secondary-foreground: 210 14% 80%;
+    --muted: 215 22% 16%;
+    --muted-foreground: 215 14% 55%;
+    --accent: 215 22% 20%;
+    --accent-foreground: 210 14% 90%;
+    --destructive: 0 68% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 20% 20%;
+    --input: 215 20% 20%;
+    --ring: 217 82% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+  }
+}
+
+/* 自定义工具类 */
+@layer utilities {
+  /* 专业卡片阴影 */
+  .card-shadow {
+    box-shadow: 0 1px 2px hsl(215 20% 70% / 0.25), 0 2px 6px hsl(215 20% 70% / 0.12);
+  }
+  .card-shadow-md {
+    box-shadow: 0 2px 4px hsl(215 20% 70% / 0.2), 0 4px 12px hsl(215 20% 70% / 0.12);
+  }
+  .card-shadow-lg {
+    box-shadow: 0 4px 8px hsl(215 20% 70% / 0.18), 0 8px 24px hsl(215 20% 70% / 0.12);
+  }
+
+  /* 呼吸感按钮 */
+  .btn-breathe {
+    animation: btn-breathe 2.8s ease-in-out infinite;
+  }
+  .btn-breathe-slow {
+    animation: btn-breathe 4s ease-in-out infinite;
+  }
+
+  /* 奖励飘屏 */
+  .animate-rise {
+    animation: coin-pop 1s cubic-bezier(0.2, 0, 0, 1) forwards;
+  }
+
+  /* 微弱入场 */
+  .animate-fade-up {
+    animation: fade-up 0.45s cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  /* 轻浮动 */
+  .animate-float {
+    animation: float-y 3s ease-in-out infinite;
+  }
+
+  /* 扫光 */
+  .animate-shine {
+    background-size: 200% 100%;
+    animation: shine-sweep 2.8s linear infinite;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* Keyframes */
+@keyframes btn-breathe {
+  0%, 100% {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.28),
+                0 2px 4px hsl(215 20% 70% / 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 7px hsl(var(--primary) / 0),
+                0 4px 12px hsl(var(--primary) / 0.18);
+  }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes coin-pop {
+  0%   { transform: translateY(0) scale(0.7); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translateY(-72px) scale(1); opacity: 0; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shine-sweep {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Slime character animations ─────────────────────── */
+@keyframes slime-bob {
+  0%, 100% { transform: scaleX(1) scaleY(1) translateY(0); border-radius: 48% 52% 46% 54% / 52% 48% 52% 48%; }
+  30%       { transform: scaleX(1.06) scaleY(0.94) translateY(1px); border-radius: 54% 46% 52% 48% / 46% 54% 46% 54%; }
+  60%       { transform: scaleX(0.95) scaleY(1.07) translateY(-3px); border-radius: 44% 56% 48% 52% / 56% 44% 56% 44%; }
+}
+@keyframes slime-idle {
+  0%, 100% { border-radius: 48% 52% 46% 54% / 52% 48% 52% 48%; }
+  25%       { border-radius: 52% 48% 54% 46% / 46% 54% 46% 54%; }
+  75%       { border-radius: 44% 56% 50% 50% / 54% 46% 54% 46%; }
+}
+@keyframes slime-blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95%            { transform: scaleY(0.1); }
+}
+.slime-body {
+  animation: slime-idle 3.5s ease-in-out infinite, slime-bob 4s ease-in-out infinite;
+}
+.slime-eye {
+  animation: slime-blink 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-breathe, .btn-breathe-slow,
+  .animate-float, .animate-shine,
+  .slime-body, .slime-eye { animation: none !important; }
+}

@@ -1,0 +1,24 @@
+{
+  "snapshot_id": "pub-5a27fb68f39047028aca67317201c747",
+  "app_id": "app-f4531e43178941ca99affd9ca84c97cb",
+  "base_path": "/p/app-f4531e43178941ca99affd9ca84c97cb/",
+  "created_at": "2026-06-12T20:45:08.439777+00:00",
+  "dist": "/workspace/rh_vc_apps/app-f4531e43178941ca99affd9ca84c97cb/published/snapshots/pub-5a27fb68f39047028aca67317201c747/dist",
+  "backend": {
+    "container_name": "app-f4531e43178941ca99affd9ca84c97cb-pub-5a27fb68f39047028aca67317201c747-pb",
+    "host_ip": "10.132.11.99",
+    "host_ports": {
+      "7000": 30865
+    },
+    "compose_file": "/workspace/rh_vc_apps/app-f4531e43178941ca99affd9ca84c97cb/published/snapshots/pub-5a27fb68f39047028aca67317201c747/backend/docker-compose.yaml",
+    "data_mode": "stable_app_published_data",
+    "published_data": "/workspace/rh_vc_apps/app-f4531e43178941ca99affd9ca84c97cb/published/data/backend",
+    "copied": [
+      "pb_hooks",
+      "pb_migrations"
+    ],
+    "status": "running"
+  },
+  "allow_remix": false,
+  "source": null
+}

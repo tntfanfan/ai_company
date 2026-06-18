@@ -1,0 +1,35 @@
+# --- runtime data (contains live db, may include private info) ---
+backend/pb_data/*.db
+backend/pb_data/*.db-shm
+backend/pb_data/*.db-wal
+backend/pb_data/storage/
+
+# --- backups (PocketBase rolling snapshots) ---
+backups/
+
+# --- runtime logs ---
+logs/
+
+# --- env / secrets ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials*.json
+
+# --- editor / OS ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# --- python ---
+__pycache__/
+*.pyc
+
+# --- node ---
+node_modules/
+
+# --- build artifacts (keep published/snapshots since they look intentional, but skip transient) ---
+*.log
